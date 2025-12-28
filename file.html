@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Risqi Maulana Azis - Web Developer Portfolio</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .card-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .card-3d:hover {
+      transform: translateY(-10px) rotateX(5deg);
+      box-shadow: 0 25px 50px -12px rgba(102, 126, 234, 0.3);
+    }
+    
+    .skill-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+    }
+    
+    .skill-card:hover {
+      background: rgba(102, 126, 234, 0.1);
+      border-color: rgba(102, 126, 234, 0.3);
+      transform: scale(1.05);
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      transition: left 0.5s ease;
+    }
+    
+    .btn-primary:hover::before {
+      left: 100%;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+    }
+    
+    .parallax-container {
+      position: relative;
+      transition: transform 0.1s ease-out;
+    }
+    
+    .project-card {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      transform-style: preserve-3d;
+    }
+    
+    .project-card:hover {
+      border-color: rgba(102, 126, 234, 0.5);
+      box-shadow: 0 30px 60px -15px rgba(102, 126, 234, 0.4);
+    }
+    
+    .floating {
+      animation: floating 3s ease-in-out infinite;
+    }
+    
+    @keyframes floating {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    
+    .glow {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(102, 126, 234, 0.3) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+      filter: blur(60px);
+    }
+    
+    section {
+      scroll-margin-top: 2rem;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app" class="w-full h-full overflow-auto"><!-- Glow Effects -->
+   <div class="glow" style="top: 10%; left: 10%;"></div>
+   <div class="glow" style="top: 60%; right: 10%;"></div><!-- Hero Section -->
+   <section id="hero" class="min-h-screen flex items-center justify-center px-6 relative">
+    <div class="max-w-6xl mx-auto text-center parallax-container" id="heroContent">
+     <div class="floating">
+      <h1 id="heroName" class="text-6xl md:text-8xl font-bold mb-6 tracking-tight">Risqi Maulana Azis</h1>
+     </div>
+     <p id="heroTagline" class="text-xl md:text-2xl mb-12 gradient-text font-medium">Web Developer | Creative &amp; Modern UI</p>
+     <div class="flex flex-col sm:flex-row gap-4 justify-center items-center"><a href="#projects" class="btn-primary px-8 py-4 rounded-full font-semibold text-lg shadow-lg"> View Projects </a> <a href="#contact" class="px-8 py-4 rounded-full font-semibold text-lg border-2 border-white/20 hover:border-purple-500 hover:bg-white/5 transition-all"> Contact Me </a>
+     </div>
+    </div>
+   </section><!-- About Section -->
+   <section id="about" class="py-24 px-6">
+    <div class="max-w-4xl mx-auto">
+     <h2 class="text-5xl font-bold mb-12 text-center gradient-text">About Me</h2>
+     <div class="card-3d bg-white/5 backdrop-blur-xl p-12 rounded-3xl border border-white/10">
+      <p id="aboutText" class="text-lg leading-relaxed text-gray-300">Saya adalah seorang Web Developer yang passionate dalam menciptakan pengalaman digital yang modern, interaktif, dan user-friendly. Dengan fokus pada teknologi terkini dan desain UI/UX yang elegan, saya menghadirkan solusi web yang tidak hanya fungsional tetapi juga memukau secara visual. Setiap project adalah kesempatan untuk menggabungkan kreativitas dengan kode yang clean dan efisien.</p>
+     </div>
+    </div>
+   </section><!-- Projects Section -->
+   <section id="projects" class="py-24 px-6">
+    <div class="max-w-7xl mx-auto">
+     <h2 class="text-5xl font-bold mb-16 text-center gradient-text">Featured Projects</h2>
+     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"><!-- Project 1 -->
+      <div class="project-card rounded-2xl overflow-hidden group">
+       <div class="h-56 bg-gradient-to-br from-purple-600 to-blue-600 flex items-center justify-center relative overflow-hidden">
+        <svg class="w-24 h-24 text-white/80" fill="currentColor" viewbox="0 0 20 20"><path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z" />
+        </svg>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+       </div>
+       <div class="p-6">
+        <h3 class="text-2xl font-bold mb-3">E-Commerce Platform</h3>
+        <p class="text-gray-400 mb-4">Platform e-commerce modern dengan fitur cart, checkout, dan payment gateway terintegrasi.</p>
+        <div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-purple-500/20 rounded-full text-sm">React</span> <span class="px-3 py-1 bg-purple-500/20 rounded-full text-sm">Node.js</span> <span class="px-3 py-1 bg-purple-500/20 rounded-full text-sm">MongoDB</span>
+        </div>
+       </div>
+      </div><!-- Project 2 -->
+      <div class="project-card rounded-2xl overflow-hidden group">
+       <div class="h-56 bg-gradient-to-br from-pink-600 to-orange-600 flex items-center justify-center relative overflow-hidden">
+        <svg class="w-24 h-24 text-white/80" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd" />
+        </svg>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+       </div>
+       <div class="p-6">
+        <h3 class="text-2xl font-bold mb-3">Video Streaming App</h3>
+        <p class="text-gray-400 mb-4">Aplikasi streaming video dengan fitur real-time chat dan recommendation system.</p>
+        <div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-pink-500/20 rounded-full text-sm">Vue.js</span> <span class="px-3 py-1 bg-pink-500/20 rounded-full text-sm">WebRTC</span> <span class="px-3 py-1 bg-pink-500/20 rounded-full text-sm">Firebase</span>
+        </div>
+       </div>
+      </div><!-- Project 3 -->
+      <div class="project-card rounded-2xl overflow-hidden group">
+       <div class="h-56 bg-gradient-to-br from-green-600 to-teal-600 flex items-center justify-center relative overflow-hidden">
+        <svg class="w-24 h-24 text-white/80" fill="currentColor" viewbox="0 0 20 20"><path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" /> <path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm9.707 5.707a1 1 0 00-1.414-1.414L9 12.586l-1.293-1.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
+        </svg>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+       </div>
+       <div class="p-6">
+        <h3 class="text-2xl font-bold mb-3">Task Management System</h3>
+        <p class="text-gray-400 mb-4">Sistem manajemen task dengan drag-and-drop interface dan real-time collaboration.</p>
+        <div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-green-500/20 rounded-full text-sm">Next.js</span> <span class="px-3 py-1 bg-green-500/20 rounded-full text-sm">TypeScript</span> <span class="px-3 py-1 bg-green-500/20 rounded-full text-sm">PostgreSQL</span>
+        </div>
+       </div>
+      </div>
+     </div>
+    </div>
+   </section><!-- Skills Section -->
+   <section id="skills" class="py-24 px-6">
+    <div class="max-w-6xl mx-auto">
+     <h2 class="text-5xl font-bold mb-16 text-center gradient-text">Technical Skills</h2>
+     <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <div class="skill-card p-8 rounded-2xl text-center">
+       <div class="text-5xl mb-4">
+        ⚛️
+       </div>
+       <h3 class="font-semibold text-lg">React</h3>
+      </div>
+      <div class="skill-card p-8 rounded-2xl text-center">
+       <div class="text-5xl mb-4">
+        💚
+       </div>
+       <h3 class="font-semibold text-lg">Vue.js</h3>
+      </div>
+      <div class="skill-card p-8 rounded-2xl text-center">
+       <div class="text-5xl mb-4">
+        ⚡
+       </div>
+       <h3 class="font-semibold text-lg">Next.js</h3>
+      </div>
+      <div class="skill-card p-8 rounded-2xl text-center">
+       <div class="text-5xl mb-4">
+        🎨
+       </div>
+       <h3 class="font-semibold text-lg">Tailwind CSS</h3>
+      </div>
+      <div class="skill-card p-8 rounded-2xl text-center">
+       <div class="text-5xl mb-4">
+        📘
+       </div>
+       <h3 class="font-semibold text-lg">TypeScript</h3>
+      </div>
+      <div class="skill-card p-8 rounded-2xl text-center">
+       <div class="text-5xl mb-4">
+        🟢
+       </div>
+       <h3 class="font-semibold text-lg">Node.js</h3>
+      </div>
+      <div class="skill-card p-8 rounded-2xl text-center">
+       <div class="text-5xl mb-4">
+        🗄️
+       </div>
+       <h3 class="font-semibold text-lg">MongoDB</h3>
+      </div>
+      <div class="skill-card p-8 rounded-2xl text-center">
+       <div class="text-5xl mb-4">
+        🐘
+       </div>
+       <h3 class="font-semibold text-lg">PostgreSQL</h3>
+      </div>
+     </div>
+    </div>
+   </section><!-- Contact Section -->
+   <section id="contact" class="py-24 px-6">
+    <div class="max-w-4xl mx-auto text-center">
+     <h2 class="text-5xl font-bold mb-12 gradient-text">Get In Touch</h2>
+     <div class="card-3d bg-white/5 backdrop-blur-xl p-12 rounded-3xl border border-white/10">
+      <p class="text-xl text-gray-300 mb-8">Tertarik untuk berkolaborasi atau punya project menarik? Mari kita wujudkan ide digital Anda!</p>
+      <div class="flex flex-col sm:flex-row gap-6 justify-center items-center"><a id="emailLink" href="mailto:risqi@example.com" class="flex items-center gap-3 px-6 py-3 bg-white/10 rounded-full hover:bg-white/20 transition-all">
+        <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 20 20"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" /> <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+        </svg><span id="emailText">risqi@example.com</span> </a> <a id="githubLink" href="https://github.com/risqimaulana" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 px-6 py-3 bg-white/10 rounded-full hover:bg-white/20 transition-all">
+        <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M10 0C4.477 0 0 4.484 0 10.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0110 4.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.942.359.31.678.921.678 1.856 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0020 10.017C20 4.484 15.522 0 10 0z" clip-rule="evenodd" />
+        </svg><span id="githubText">risqimaulana</span> </a> <a id="linkedinLink" href="https://linkedin.com/in/risqimaulana" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 px-6 py-3 bg-white/10 rounded-full hover:bg-white/20 transition-all">
+        <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 20 20"><path fill-rule="evenodd" d="M16.338 16.338H13.67V12.16c0-.995-.017-2.277-1.387-2.277-1.39 0-1.601 1.086-1.601 2.207v4.248H8.014v-8.59h2.559v1.174h.037c.356-.675 1.227-1.387 2.526-1.387 2.703 0 3.203 1.778 3.203 4.092v4.711zM5.005 6.575a1.548 1.548 0 11-.003-3.096 1.548 1.548 0 01.003 3.096zm-1.337 9.763H6.34v-8.59H3.667v8.59zM17.668 1H2.328C1.595 1 1 1.581 1 2.298v15.403C1 18.418 1.595 19 2.328 19h15.34c.734 0 1.332-.582 1.332-1.299V2.298C19 1.581 18.402 1 17.668 1z" clip-rule="evenodd" />
+        </svg><span id="linkedinText">risqimaulana</span> </a>
+      </div>
+     </div>
+    </div>
+   </section><!-- Footer -->
+   <footer class="py-8 px-6 border-t border-white/10">
+    <div class="max-w-6xl mx-auto text-center text-gray-500">
+     <p>© 2024 <span id="footerName">Risqi Maulana Azis</span>. Crafted with passion &amp; code.</p>
+    </div>
+   </footer>
+  </div>
+  <script>
+    const defaultConfig = {
+      background_color: "#0a0a0a",
+      card_color: "#1a1a1a",
+      text_color: "#ffffff",
+      primary_action_color: "#667eea",
+      secondary_action_color: "#764ba2",
+      font_family: "Inter",
+      font_size: 16,
+      hero_name: "Risqi Maulana Azis",
+      hero_tagline: "Web Developer | Creative & Modern UI",
+      about_text: "Saya adalah seorang Web Developer yang passionate dalam menciptakan pengalaman digital yang modern, interaktif, dan user-friendly. Dengan fokus pada teknologi terkini dan desain UI/UX yang elegan, saya menghadirkan solusi web yang tidak hanya fungsional tetapi juga memukau secara visual. Setiap project adalah kesempatan untuk menggabungkan kreativitas dengan kode yang clean dan efisien.",
+      contact_email: "risqi@example.com",
+      contact_github: "risqimaulana",
+      contact_linkedin: "risqimaulana"
+    };
+
+    async function onConfigChange(config) {
+      const customFont = config.font_family || defaultConfig.font_family;
+      const baseSize = config.font_size || defaultConfig.font_size;
+      const baseFontStack = 'sans-serif';
+      
+      document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+      
+      // Update background and card colors
+      document.body.style.background = `linear-gradient(135deg, ${config.background_color || defaultConfig.background_color} 0%, ${config.card_color || defaultConfig.card_color} 100%)`;
+      
+      // Update text content
+      document.getElementById('heroName').textContent = config.hero_name || defaultConfig.hero_name;
+      document.getElementById('heroTagline').textContent = config.hero_tagline || defaultConfig.hero_tagline;
+      document.getElementById('aboutText').textContent = config.about_text || defaultConfig.about_text;
+      document.getElementById('footerName').textContent = config.hero_name || defaultConfig.hero_name;
+      
+      // Update contact info
+      const email = config.contact_email || defaultConfig.contact_email;
+      const github = config.contact_github || defaultConfig.contact_github;
+      const linkedin = config.contact_linkedin || defaultConfig.contact_linkedin;
+      
+      document.getElementById('emailLink').href = `mailto:${email}`;
+      document.getElementById('emailText').textContent = email;
+      document.getElementById('githubLink').href = `https://github.com/${github}`;
+      document.getElementById('githubText').textContent = github;
+      document.getElementById('linkedinLink').href = `https://linkedin.com/in/${linkedin}`;
+      document.getElementById('linkedinText').textContent = linkedin;
+      
+      // Update font sizes
+      document.querySelector('#hero h1').style.fontSize = `${baseSize * 4}px`;
+      document.querySelector('#hero p').style.fontSize = `${baseSize * 1.25}px`;
+      document.querySelectorAll('h2').forEach(h2 => h2.style.fontSize = `${baseSize * 3}px`);
+      document.querySelectorAll('h3').forEach(h3 => h3.style.fontSize = `${baseSize * 1.5}px`);
+      document.querySelectorAll('p').forEach(p => {
+        if (!p.closest('button') && !p.closest('a')) {
+          p.style.fontSize = `${baseSize * 1.125}px`;
+        }
+      });
+      
+      // Update primary action buttons
+      const primaryColor = config.primary_action_color || defaultConfig.primary_action_color;
+      const secondaryColor = config.secondary_action_color || defaultConfig.secondary_action_color;
+      document.querySelectorAll('.btn-primary').forEach(btn => {
+        btn.style.background = `linear-gradient(135deg, ${primaryColor} 0%, ${secondaryColor} 100%)`;
+      });
+      
+      // Update gradient text
+      document.querySelectorAll('.gradient-text').forEach(el => {
+        el.style.background = `linear-gradient(135deg, ${primaryColor} 0%, ${secondaryColor} 100%)`;
+        el.style.webkitBackgroundClip = 'text';
+        el.style.webkitTextFillColor = 'transparent';
+        el.style.backgroundClip = 'text';
+      });
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => {
+                config.background_color = value;
+                window.elementSdk.setConfig({ background_color: value });
+              }
+            },
+            {
+              get: () => config.card_color || defaultConfig.card_color,
+              set: (value) => {
+                config.card_color = value;
+                window.elementSdk.setConfig({ card_color: value });
+              }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => {
+                config.text_color = value;
+                window.elementSdk.setConfig({ text_color: value });
+              }
+            },
+            {
+              get: () => config.primary_action_color || defaultConfig.primary_action_color,
+              set: (value) => {
+                config.primary_action_color = value;
+                window.elementSdk.setConfig({ primary_action_color: value });
+              }
+            },
+            {
+              get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+              set: (value) => {
+                config.secondary_action_color = value;
+                window.elementSdk.setConfig({ secondary_action_color: value });
+              }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => {
+              config.font_family = value;
+              window.elementSdk.setConfig({ font_family: value });
+            }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => {
+              config.font_size = value;
+              window.elementSdk.setConfig({ font_size: value });
+            }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ["hero_name", config.hero_name || defaultConfig.hero_name],
+          ["hero_tagline", config.hero_tagline || defaultConfig.hero_tagline],
+          ["about_text", config.about_text || defaultConfig.about_text],
+          ["contact_email", config.contact_email || defaultConfig.contact_email],
+          ["contact_github", config.contact_github || defaultConfig.contact_github],
+          ["contact_linkedin", config.contact_linkedin || defaultConfig.contact_linkedin]
+        ])
+      });
+    }
+    
+    // 3D tracking effect on hover
+    document.querySelectorAll('.project-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        
+        const rotateX = (y - centerY) / 10;
+        const rotateY = (centerX - x) / 10;
+        
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
+      });
+      
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
+      });
+    });
+    
+    // Parallax effect on hero section
+    document.addEventListener('mousemove', (e) => {
+      const heroContent = document.getElementById('heroContent');
+      const x = (e.clientX / window.innerWidth - 0.5) * 20;
+      const y = (e.clientY / window.innerHeight - 0.5) * 20;
+      
+      if (heroContent) {
+        heroContent.style.transform = `translate(${x}px, ${y}px)`;
+      }
+    });
+    
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9b5288ced1b08a13',t:'MTc2Njk0MDM5My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
